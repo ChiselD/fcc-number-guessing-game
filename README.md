@@ -1,0 +1,1 @@
+This is the "number guessing game" certification project from freeCodeCamp.
