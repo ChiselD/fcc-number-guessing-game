@@ -39,6 +39,39 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: userdata; Type: TABLE; Schema: public; Owner: freecodecamp
+--
+
+CREATE TABLE public.userdata (
+    username character varying(22) NOT NULL,
+    games_played integer DEFAULT 0,
+    best_game integer DEFAULT 0
+);
+
+
+ALTER TABLE public.userdata OWNER TO freecodecamp;
+
+--
+-- Data for Name: userdata; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+--
+
+INSERT INTO public.userdata VALUES ('Chisel', 5, 2);
+INSERT INTO public.userdata VALUES ('Tumpy', 2, 0);
+
+
+--
+-- Name: userdata userdata_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.userdata
+    ADD CONSTRAINT userdata_pkey PRIMARY KEY (username);
+
+
 --
 -- PostgreSQL database dump complete
 --
