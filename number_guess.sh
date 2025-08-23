@@ -68,7 +68,6 @@ MAIN() {
   if [[ $NUM_GUESSES < $BEST_GAME ]]
   then
     BEST_GAME_UPDATE=$($PSQL "update userdata set best_game=$NUM_GUESSES where username='$USERNAME';")
-    echo "New personal record: $NUM_GUESSES guesses!"
   fi
 }
 
