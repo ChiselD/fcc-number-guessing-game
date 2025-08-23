@@ -60,8 +60,22 @@ ALTER TABLE public.userdata OWNER TO freecodecamp;
 -- Data for Name: userdata; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.userdata VALUES ('Chisel', 5, 2);
+INSERT INTO public.userdata VALUES ('Anna', 4, 3);
 INSERT INTO public.userdata VALUES ('Tumpy', 2, 0);
+INSERT INTO public.userdata VALUES ('user_1755947825282', 2, 0);
+INSERT INTO public.userdata VALUES ('user_1755948956044', 2, 30);
+INSERT INTO public.userdata VALUES ('user_1755947825283', 5, 0);
+INSERT INTO public.userdata VALUES ('user_1755948956045', 5, 120);
+INSERT INTO public.userdata VALUES ('user_1755947882072', 2, 0);
+INSERT INTO public.userdata VALUES ('user_1755947882073', 5, 0);
+INSERT INTO public.userdata VALUES ('user_1755947992517', 2, 0);
+INSERT INTO public.userdata VALUES ('user_1755947992518', 5, 0);
+INSERT INTO public.userdata VALUES ('user_67899', 1, 0);
+INSERT INTO public.userdata VALUES ('user_1755948243069', 2, 132);
+INSERT INTO public.userdata VALUES ('user_1755948243070', 5, 193);
+INSERT INTO public.userdata VALUES ('Chisel', 7, 10);
+INSERT INTO public.userdata VALUES ('user_1755948440747', 2, 828);
+INSERT INTO public.userdata VALUES ('user_1755948440748', 5, 214);
 
 
 --
