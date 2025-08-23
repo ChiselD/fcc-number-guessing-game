@@ -7,7 +7,6 @@ PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 # random number that the user needs to guess
 ANSWER=$(( RANDOM % 1000 + 1))
 # number of guesses the user has made so far
-echo "The answer is: $ANSWER"
 NUM_GUESSES=0
 GAMES_PLAYED=0
 BEST_GAME=0
@@ -65,7 +64,7 @@ MAIN() {
   ((GAMES_PLAYED++))
   GAMES_PLAYED_UPATE=$($PSQL "update userdata set games_played=$GAMES_PLAYED where username='$USERNAME';")
   # check if user set new personal record and update it if so
-  if [[ $NUM_GUESSES < $BEST_GAME ]]
+  if [[ $BEST_GAME == 0 || $NUM_GUESSES < $BEST_GAME ]]
   then
     BEST_GAME_UPDATE=$($PSQL "update userdata set best_game=$NUM_GUESSES where username='$USERNAME';")
   fi
