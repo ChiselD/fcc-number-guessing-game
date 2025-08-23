@@ -7,6 +7,7 @@ PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 # random number that the user needs to guess
 ANSWER=$(( RANDOM % 1000 + 1))
 # number of guesses the user has made so far
+echo "The answer is: $ANSWER"
 NUM_GUESSES=0
 
 MAIN() {
@@ -20,12 +21,41 @@ MAIN() {
   then
     # greet them
     echo "Welcome, $USERNAME! It looks like this is your first time here."
-    # add them to the database. TO DO: move this to end after completion of game!
+    # add them to the database.
     INSERT_USER_RESULT=$($PSQL "insert into userdata(username) values('$USERNAME')")
   else
     # greet them
     echo "Welcome back, $USERNAME! You have played <games_played> games, and your best game took <best_game> guesses."
   fi
+  # start guessing game
+  echo "Guess the secret number between 1 and 1000:"
+  read GUESS
+  # while loop for as long as user hasn't guessed answer
+  while [[ $GUESS != $ANSWER ]]
+  do
+  # increment var to track number of guesses
+  ((NUM_GUESSES++))
+  echo "Number of guesses so far: $NUM_GUESSES"
+  # if the guess was not an integer
+  if [[ ! $GUESS =~ ^[0-9]+$ ]]
+  then
+    echo "That is not an integer, guess again:"
+    read GUESS
+  # if the user's guess was too high
+  elif [[ $GUESS > $ANSWER ]]
+  then
+    echo "It's lower than that, guess again:"
+    read GUESS
+  # if the user's guess was too low
+  elif [[ $GUESS < $ANSWER ]]
+  then 
+    echo "It's higher than that, guess again:"
+    read GUESS
+  else
+    echo "An unidentified error occurred. Sorry :("
+  fi
+  done
+  echo "You guessed it in $NUM_GUESSES tries. The secret number was $ANSWER. Nice job!"
 }
 
 MAIN
