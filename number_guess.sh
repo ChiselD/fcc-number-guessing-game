@@ -11,9 +11,8 @@ NUM_GUESSES=0
 
 MAIN() {
   # ask user for their name
-  echo "What's your name?"
+  echo "Enter your username:"
   read USERNAME
-  echo "Hi, $USERNAME!"
   # check if user is already in database
   FIND_USER_RESULT=$($PSQL "select username from userdata where username='$USERNAME'")
   # if not found
@@ -21,7 +20,7 @@ MAIN() {
   then
     # greet them
     echo "Welcome, $USERNAME! It looks like this is your first time here."
-    # add them to the database
+    # add them to the database. TO DO: move this to end after completion of game!
     INSERT_USER_RESULT=$($PSQL "insert into userdata(username) values('$USERNAME')")
   else
     # greet them
