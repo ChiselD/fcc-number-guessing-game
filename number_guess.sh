@@ -39,7 +39,6 @@ MAIN() {
   do
   # increment var to track number of guesses
   ((NUM_GUESSES++))
-  echo "Number of guesses so far: $NUM_GUESSES"
   # if the guess was not an integer
   if [[ ! $GUESS =~ ^[0-9]+$ ]]
   then
